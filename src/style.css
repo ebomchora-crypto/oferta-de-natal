@@ -54,9 +54,11 @@ html { scroll-behavior: smooth; }
 .card .ico {
   display: grid; place-items: center;
   width: 3rem; height: 3rem; margin-bottom: .75rem;
-  font-size: 1.5rem; border-radius: 9999px; background: #fff1d6;
+  border-radius: 9999px; background: #fdecee; color: #b3121f;
 }
-.card h3 { font-weight: 700; margin-bottom: .25rem; }
+.card .ico svg { width: 1.5rem; height: 1.5rem; }
+.card h3 { font-weight: 700; font-size: .9375rem; margin-bottom: .25rem; overflow-wrap: anywhere; }
+@media (min-width: 768px) { .card h3 { font-size: 1rem; } }
 .card p { font-size: .875rem; color: #6d5a50; }
 
 /* ---------- timer ---------- */
