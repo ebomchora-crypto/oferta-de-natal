@@ -8,73 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: { extend: {
-    colors: {
-      xred: { DEFAULT:'#b3121f', dark:'#7d0a14', light:'#d12a36' },
-      xgreen: { DEFAULT:'#0f5132', dark:'#0a3822' },
-      gold: { DEFAULT:'#f2b84b', dark:'#b98616' },
-      cream: '#fff8ee', ink: '#2a1a14', muted: '#6d5a50'
-    },
-    fontFamily: { serif:['Fraunces','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] }
-  } }
-}
-</script>
-<style>
-  /* ---------- animações ---------- */
-  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(1.5deg)}}
-  @keyframes pulseCta{0%{box-shadow:0 8px 0 #b98616,0 0 0 0 rgba(242,184,75,.7)}70%{box-shadow:0 8px 0 #b98616,0 0 0 22px rgba(242,184,75,0)}100%{box-shadow:0 8px 0 #b98616,0 0 0 0 rgba(242,184,75,0)}}
-  @keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(260%) skewX(-20deg)}}
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-  @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-  @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-  @keyframes tickFlip{0%{transform:translateY(-40%);opacity:0}100%{transform:none;opacity:1}}
-  @keyframes gradMove{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-
-  .float{animation:float 5s ease-in-out infinite}
-  .float-slow{animation:float 7s ease-in-out infinite}
-  .wiggle{animation:wiggle 2.2s ease-in-out infinite}
-  .sway{transform-origin:top center;animation:sway 3.5s ease-in-out infinite}
-  .twinkle{animation:twinkle 2.4s ease-in-out infinite}
-  .marquee{animation:marquee 28s linear infinite}
-  .flip{animation:tickFlip .35s ease-out}
-
-  .btn-cta{position:relative;overflow:hidden;box-shadow:0 8px 0 #b98616,0 18px 30px rgba(0,0,0,.3);animation:pulseCta 2s infinite;transition:transform .15s}
-  .btn-cta:hover{transform:translateY(3px) scale(1.02)}
-  .btn-cta::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shine 3s infinite}
-
-  .grad-text{background:linear-gradient(90deg,#f2b84b,#fff3c4,#f2b84b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 4s linear infinite}
-
-  .reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  .reveal-l{transform:translateX(-40px)}.reveal-r{transform:translateX(40px)}
-  .reveal-l.in,.reveal-r.in{transform:none}
-
-  .cover{transform:rotateY(-14deg) rotateZ(2deg);box-shadow:-6px 0 0 rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.5);transition:transform .5s}
-  .cover:hover{transform:rotateY(-4deg) rotateZ(0) scale(1.04)}
-  .glow{filter:blur(60px);background:radial-gradient(circle,rgba(242,184,75,.55),transparent 70%)}
-
-  .card-hover{transition:transform .3s,box-shadow .3s}
-  .card-hover:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 22px 40px rgba(125,10,20,.18)}
-
-  details summary{list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";color:#b3121f;font-size:24px;line-height:1;transition:transform .3s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details[open] p{animation:tickFlip .3s ease-out}
-
-  #snow{position:fixed;inset:0;pointer-events:none;z-index:40}
-
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-    #snow{display:none}
-  }
-</style>
 </head>
 <body class="font-sans text-ink bg-cream leading-relaxed overflow-x-hidden pb-24 md:pb-0">
 
@@ -104,7 +37,7 @@ tailwind.config = {
         519 receitas passo a passo, do peru à sobremesa, para você sair da cozinha com a mesa linda, a família encantada e o bolso no azul. <b>Hoje por apenas R$ 9,90.</b>
       </p>
       <div class="reveal in" style="transition-delay:.3s">
-        <a href="https://pay.cakto.com.br/38ud4zh_1418937" class="btn-cta inline-block bg-gradient-to-b from-[#ffd27a] to-gold text-[#3a2500] font-extrabold text-xl px-9 py-5 rounded-2xl text-center">
+        <a href="#oferta" data-checkout class="btn-cta inline-block bg-gradient-to-b from-[#ffd27a] to-gold text-[#3a2500] font-extrabold text-xl px-9 py-5 rounded-2xl text-center">
           🎁 QUERO MINHA CEIA PERFEITA
           <small class="block font-semibold text-xs opacity-80">de R$ 97 por <b>R$ 9,90</b> • acesso imediato</small>
         </a>
@@ -203,7 +136,7 @@ tailwind.config = {
         <p class="text-sm text-muted mb-1">pagamento único • Pix, cartão ou boleto</p>
         <p class="inline-block bg-xgreen/10 text-xgreen font-bold text-sm px-3 py-1 rounded-full mb-5">Você economiza R$ 150,10 (94%)</p>
 
-        <a href="https://pay.cakto.com.br/38ud4zh_1418937" class="btn-cta block bg-gradient-to-b from-[#ffd27a] to-gold text-[#3a2500] font-extrabold text-xl py-5 rounded-2xl">
+        <a href="#oferta" data-checkout class="btn-cta block bg-gradient-to-b from-[#ffd27a] to-gold text-[#3a2500] font-extrabold text-xl py-5 rounded-2xl">
           SIM! QUERO TUDO POR R$ 9,90
           <small class="block font-semibold text-xs opacity-80">🔒 compra 100% segura • acesso imediato</small>
         </a>
@@ -250,7 +183,7 @@ tailwind.config = {
     <h2 class="reveal font-serif font-extrabold text-3xl md:text-5xl mb-3">Faça o <span class="grad-text italic">melhor Natal</span> da sua família</h2>
     <p class="reveal max-w-lg mx-auto text-lg opacity-95 mb-7">Por menos de R$ 10 você leva 519 receitas, 3 bônus e a tranquilidade de ter tudo planejado. A oferta termina no Natal.</p>
     <div class="reveal">
-      <a href="https://pay.cakto.com.br/38ud4zh_1418937" class="btn-cta inline-block bg-gradient-to-b from-[#ffd27a] to-gold text-[#3a2500] font-extrabold text-xl px-9 py-5 rounded-2xl">
+      <a href="#oferta" data-checkout class="btn-cta inline-block bg-gradient-to-b from-[#ffd27a] to-gold text-[#3a2500] font-extrabold text-xl px-9 py-5 rounded-2xl">
         QUERO POR R$ 9,90 AGORA
         <small class="block font-semibold text-xs opacity-80">acesso imediato • garantia de 7 dias</small>
       </a>
@@ -266,82 +199,9 @@ tailwind.config = {
 <!-- CTA fixo mobile -->
 <div class="md:hidden fixed inset-x-0 bottom-0 z-50 bg-white shadow-[0_-6px_20px_rgba(0,0,0,.2)] px-4 py-2.5 flex items-center justify-between gap-3">
   <span class="text-xs leading-tight"><s class="text-muted">R$ 97</s><b class="block text-xl font-serif text-xred">R$ 9,90</b></span>
-  <a href="https://pay.cakto.com.br/38ud4zh_1418937" class="btn-cta bg-gold text-[#3a2500] font-extrabold px-6 py-3 rounded-xl">QUERO AGORA</a>
+  <a href="#oferta" data-checkout class="btn-cta bg-gold text-[#3a2500] font-extrabold px-6 py-3 rounded-xl">QUERO AGORA</a>
 </div>
 
-<script>
-// ---- ticker
-const tk = ['🎄 OFERTA RELÂMPAGO DE NATAL','🎁 519 RECEITAS + 3 BÔNUS','🔥 90% OFF HOJE','💸 SÓ R$ 9,90','✅ GARANTIA DE 7 DIAS','⏳ ACABA NO NATAL'];
-const tkHtml = tk.map(t => `<span class="px-8">${t}</span>`).join('');
-document.getElementById('ticker').innerHTML = tkHtml + tkHtml + tkHtml + tkHtml;
-
-// ---- categorias
-const cats = [
-  ['🍗','Pratos principais','Peru, chester, tender, lombo, bacalhau e muito mais.'],
-  ['🥗','Entradas e saladas','Opções leves e coloridas para começar a ceia.'],
-  ['🍚','Acompanhamentos','Arroz natalino, farofas, purês e assados.'],
-  ['🍰','Sobremesas','Tortas, pavês, mousses e bolos para fechar com chave de ouro.'],
-  ['🍪','Biscoitos e doces','Panetones, rabanadas, cookies e docinhos.'],
-  ['🍹','Bebidas e drinks','Ponches, drinks e bebidas quentinhas para brindar.'],
-  ['🎁','Lembrancinhas','Receitas em pote e presentes comestíveis.'],
-  ['🥘','Ceia econômica','Receitas que rendem muito gastando pouco.']
-];
-document.getElementById('cats').innerHTML = cats.map(([e,t,p],i) =>
-  `<div class="reveal card-hover bg-white rounded-2xl p-6 shadow-md shadow-xred-dark/5 border-t-4 border-gold" style="transition-delay:${(i%4)*90}ms">
-     <div class="text-4xl wiggle inline-block" style="animation-delay:${i*.25}s">${e}</div><h3 class="font-serif font-bold text-xl mt-2 mb-1">${t}</h3><p class="text-sm text-muted">${p}</p></div>`).join('');
-
-// ---- pilha de valor
-const stack = [
-  ['📖','519 receitas de Natal completas','R$ 97,00'],
-  ['📋','Bônus: Planejador de Ceia','R$ 27,00'],
-  ['🛒','Bônus: Lista de compras','R$ 19,00'],
-  ['⏱️','Bônus: Cronograma do dia','R$ 17,00']
-];
-document.getElementById('stack').innerHTML = stack.map(([e,t,v]) =>
-  `<li class="flex items-center justify-between gap-3 py-2.5 text-left"><span>${e} ${t}</span><s class="text-muted text-sm whitespace-nowrap">${v}</s></li>`).join('');
-
-// ---- reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
-document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
-
-// ---- count up
-const co = new IntersectionObserver(es => es.forEach(e => {
-  if(!e.isIntersecting) return; co.unobserve(e.target);
-  const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1400;
-  (function step(t){ const p = Math.min(1,(t-t0)/dur); el.textContent = Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); })(t0);
-}), {threshold:.6});
-document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
-
-// ---- contagem regressiva real até o Natal
-const prev = {};
-function setT(id, v){ const el = document.getElementById(id); if(prev[id] !== v){ el.textContent = v; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); prev[id] = v; } }
-function tick(){
-  const now = new Date();
-  let xmas = new Date(now.getFullYear(),11,25,0,0,0);
-  if(now > xmas) xmas = new Date(now.getFullYear()+1,11,25,0,0,0);
-  const diff = Math.max(0, xmas - now), p = n => String(n).padStart(2,'0');
-  setT('d', p(Math.floor(diff/864e5))); setT('h', p(Math.floor(diff%864e5/36e5)));
-  setT('m', p(Math.floor(diff%36e5/6e4))); setT('s', p(Math.floor(diff%6e4/1e3)));
-}
-tick(); setInterval(tick,1000);
-
-// ---- neve
-(function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const c = document.getElementById('snow'), x = c.getContext('2d');
-  let w, h, flakes = [];
-  const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-  resize(); addEventListener('resize', resize);
-  const n = innerWidth < 640 ? 35 : 70;
-  for(let i=0;i<n;i++) flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.6+.8,s:Math.random()*.9+.35,d:Math.random()*Math.PI*2});
-  (function draw(){
-    x.clearRect(0,0,w,h); x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath();
-    flakes.forEach(f => { f.y += f.s; f.d += .012; f.x += Math.sin(f.d)*.5;
-      if(f.y > h+5){ f.y = -5; f.x = Math.random()*w; }
-      x.moveTo(f.x,f.y); x.arc(f.x,f.y,f.r,0,Math.PI*2); });
-    x.fill(); requestAnimationFrame(draw);
-  })();
-})();
-</script>
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>
