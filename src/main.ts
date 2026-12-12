@@ -34,20 +34,23 @@ if (offer) {
 }
 
 // ---------- contagem regressiva até o Natal ----------
-const timer = document.getElementById("timer");
 const pad = (n: number): string => String(n).padStart(2, "0");
+const slots = ["d", "h", "m", "s"].map((id) => document.getElementById(id));
 
 function tick(): void {
-  if (!timer) return;
   const now = new Date();
   let xmas = new Date(now.getFullYear(), 11, 25);
   if (now > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
   const diff = Math.max(0, xmas.getTime() - now.getTime());
-  const d = Math.floor(diff / 864e5);
-  const h = Math.floor((diff % 864e5) / 36e5);
-  const m = Math.floor((diff % 36e5) / 6e4);
-  const s = Math.floor((diff % 6e4) / 1e3);
-  timer.textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+  const values = [
+    Math.floor(diff / 864e5),
+    Math.floor((diff % 864e5) / 36e5),
+    Math.floor((diff % 36e5) / 6e4),
+    Math.floor((diff % 6e4) / 1e3),
+  ];
+  slots.forEach((el, i) => {
+    if (el) el.textContent = pad(values[i]);
+  });
 }
 tick();
 setInterval(tick, 1000);

@@ -4,15 +4,83 @@
 
 html { scroll-behavior: smooth; }
 
-.btn { text-align: center; transition: transform .15s, filter .15s; }
-.btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+/* ---------- animações leves (só transform/opacity) ---------- */
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.85) } 50% { opacity: 1; transform: scale(1.15) } }
+@keyframes wiggle { 0%,100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+@keyframes sway { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+@keyframes shine { 0%,55% { transform: translateX(-130%) skewX(-20deg) } 100% { transform: translateX(300%) skewX(-20deg) } }
 
-details summary { list-style: none; }
-details summary::-webkit-details-marker { display: none; }
-details summary::after { content: "+"; color: #b3121f; font-size: 22px; line-height: 1; }
-details[open] summary::after { content: "–"; }
+.float { animation: float 5s ease-in-out infinite; }
+.wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+.sway { transform-origin: top center; animation: sway 3.5s ease-in-out infinite; }
+.twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+
+/* ---------- hero ---------- */
+.cover {
+  transform: rotateY(-14deg) rotateZ(2deg);
+  box-shadow: -6px 0 0 rgba(0,0,0,.25), 0 30px 60px rgba(0,0,0,.45);
+  transition: transform .5s;
+}
+.cover:hover { transform: rotateY(-4deg) rotateZ(0) scale(1.03); }
+.glow { background: radial-gradient(circle, rgba(242,184,75,.45), transparent 65%); }
+
+.grad-text {
+  background: linear-gradient(90deg, #f2b84b, #fff3c4, #f2b84b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- botão ---------- */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 7px 0 #b98616, 0 16px 26px rgba(0,0,0,.25);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-cta:hover { transform: translateY(3px); box-shadow: 0 4px 0 #b98616, 0 10px 18px rgba(0,0,0,.25); }
+.btn-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+  animation: shine 3.5s infinite;
+}
+
+/* ---------- cards ---------- */
+.card {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 24px -12px rgba(125,10,20,.18);
+  border: 1px solid #f0e6d8;
+  transition: transform .25s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -12px rgba(125,10,20,.28); }
+.card .ico {
+  display: grid; place-items: center;
+  width: 3rem; height: 3rem; margin-bottom: .75rem;
+  font-size: 1.5rem; border-radius: 9999px; background: #fff1d6;
+}
+.card h3 { font-weight: 700; margin-bottom: .25rem; }
+.card p { font-size: .875rem; color: #6d5a50; }
+
+/* ---------- timer ---------- */
+.timer { background: #0a3822; color: #fff; border-radius: .75rem; padding: .5rem .75rem; min-width: 64px; text-align: center; }
+.timer b { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.timer span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+
+/* ---------- faq ---------- */
+.faq { background: #fff; border-radius: 1rem; padding: 1.1rem 1.4rem; border: 1px solid #f0e6d8; }
+.faq summary { cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; gap: .75rem; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: #b3121f; font-size: 22px; line-height: 1; }
+.faq[open] summary::after { content: "–"; }
+.faq p { margin-top: .6rem; color: #6d5a50; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
