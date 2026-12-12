@@ -9,7 +9,6 @@ html { scroll-behavior: smooth; }
 @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.85) } 50% { opacity: 1; transform: scale(1.15) } }
 @keyframes wiggle { 0%,100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
 @keyframes sway { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
-@keyframes shine { 0%,55% { transform: translateX(-130%) skewX(-20deg) } 100% { transform: translateX(300%) skewX(-20deg) } }
 
 .float { animation: float 5s ease-in-out infinite; }
 .wiggle { animation: wiggle 2.4s ease-in-out infinite; }
@@ -18,11 +17,11 @@ html { scroll-behavior: smooth; }
 
 /* ---------- hero ---------- */
 .cover {
-  transform: rotateY(-14deg) rotateZ(2deg);
+  transform: rotateZ(3deg);
   box-shadow: -6px 0 0 rgba(0,0,0,.25), 0 30px 60px rgba(0,0,0,.45);
   transition: transform .5s;
 }
-.cover:hover { transform: rotateY(-4deg) rotateZ(0) scale(1.03); }
+.cover:hover { transform: rotateZ(0) scale(1.03); }
 .glow { background: radial-gradient(circle, rgba(242,184,75,.45), transparent 65%); }
 
 .grad-text {
@@ -40,14 +39,7 @@ html { scroll-behavior: smooth; }
   transition: transform .15s, box-shadow .15s;
 }
 .btn-cta:hover { transform: translateY(3px); box-shadow: 0 4px 0 #b98616, 0 10px 18px rgba(0,0,0,.25); }
-.btn-cta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 35%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
-  animation: shine 3.5s infinite;
-}
+
 
 /* ---------- cards ---------- */
 .card {
