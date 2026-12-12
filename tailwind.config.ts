@@ -11,6 +11,7 @@ export default {
         cream: "#fff8ee",
         ink: "#2a1a14",
         muted: "#6d5a50",
+        line: "#eadfd0",
       },
       fontFamily: {
         serif: ["Fraunces", "Georgia", "serif"],
