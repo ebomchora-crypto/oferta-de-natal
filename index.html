@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>519 Receitas de Natal por apenas R$ 9,90</title>
+<meta name="description" content="519 receitas de Natal completas: ceias, sobremesas, doces, bebidas e muito mais. Acesso imediato por apenas R$ 9,90.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#b3121f; --red-d:#7d0a14; --green:#0f5132; --green-d:#0a3822;
+  --gold:#f2b84b; --cream:#fff8ee; --ink:#2a1a14; --muted:#6d5a50;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4.5vw,42px);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 44px;font-size:18px}
+
+/* top bar */
+.bar{background:var(--green-d);color:#fff;text-align:center;font-size:14px;padding:10px 12px;font-weight:500}
+.bar b{color:var(--gold)}
+
+/* hero */
+.hero{background:radial-gradient(circle at 20% 0%,#d12a36 0,var(--red) 40%,var(--red-d) 100%);color:#fff;position:relative;overflow:hidden;padding:64px 0 90px}
+.hero::before,.hero::after{content:"❄";position:absolute;color:rgba(255,255,255,.12);font-size:140px}
+.hero::before{top:-20px;left:4%}
+.hero::after{bottom:-30px;right:6%;font-size:200px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;margin-bottom:18px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p.lead{font-size:19px;opacity:.95;max-width:520px;margin-bottom:28px}
+.btn{display:inline-block;background:linear-gradient(180deg,#ffd27a,var(--gold));color:#3a2500;font-weight:700;font-size:19px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:0 8px 0 #b98616,0 18px 30px rgba(0,0,0,.3);transition:.15s;text-align:center}
+.btn:hover{transform:translateY(3px);box-shadow:0 5px 0 #b98616,0 12px 22px rgba(0,0,0,.3)}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.8}
+.ticks{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:14px;opacity:.92}
+
+/* book mockup */
+.book{perspective:900px;display:flex;justify-content:center}
+.cover{width:270px;aspect-ratio:3/4;border-radius:6px 16px 16px 6px;background:linear-gradient(160deg,var(--green) 0,var(--green-d) 100%);border-left:14px solid #06241a;box-shadow:-6px 0 0 rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.5);transform:rotateY(-14deg) rotateZ(2deg);padding:26px 20px;text-align:center;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.cover .n{font-family:Fraunces,serif;font-size:96px;font-weight:800;color:var(--gold);line-height:1}
+.cover .t{font-family:Fraunces,serif;font-size:26px;font-weight:600;letter-spacing:.04em}
+.cover .s{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.cover .ic{font-size:44px;margin-top:6px}
+.seal{position:absolute;top:-18px;right:-22px;width:92px;height:92px;border-radius:50%;background:var(--red);border:3px dashed var(--gold);color:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.1;transform:rotate(12deg)}
+.seal b{font-size:22px;display:block}
+
+/* stats */
+.stats{background:#fff;margin-top:-40px;position:relative;z-index:2;border-radius:20px;box-shadow:0 20px 50px rgba(60,20,10,.15);display:grid;grid-template-columns:repeat(4,1fr);padding:26px 10px}
+.stat{text-align:center;padding:6px 10px;border-right:1px solid #eadfd0}
+.stat:last-child{border:0}
+.stat b{display:block;font-family:Fraunces,serif;font-size:38px;color:var(--red)}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.cat{background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 6px 20px rgba(60,20,10,.07);border-top:4px solid var(--gold);transition:.2s}
+.cat:hover{transform:translateY(-5px)}
+.cat .e{font-size:40px}
+.cat h3{font-size:21px;margin:8px 0 6px}
+.cat p{font-size:15px;color:var(--muted)}
+
+/* pain */
+.dark{background:var(--green-d);color:#fff}
+.dark .sub{color:#cfe4d8}
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:0 auto}
+.box{border-radius:18px;padding:28px}
+.box h3{font-size:22px;margin-bottom:14px}
+.box ul{list-style:none}
+.box li{padding:7px 0 7px 30px;position:relative;font-size:16px}
+.box li::before{position:absolute;left:0}
+.no{background:rgba(255,255,255,.07)}
+.no li::before{content:"✕";color:#ff8a8a}
+.yes{background:var(--cream);color:var(--ink)}
+.yes li::before{content:"✓";color:var(--green);font-weight:800}
+
+/* bonus */
+.bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.b{background:#fff;border:2px dashed var(--gold);border-radius:18px;padding:24px;position:relative}
+.b .free{position:absolute;top:-12px;right:16px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px}
+.b h3{font-size:20px;margin-bottom:6px}
+.b p{font-size:15px;color:var(--muted)}
+
+/* offer */
+.offer{background:linear-gradient(180deg,var(--cream),#f6e3c4)}
+.card{max-width:520px;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(80,20,10,.25);border:3px solid var(--gold)}
+.card .head{background:var(--red);color:#fff;text-align:center;padding:16px;font-weight:700;letter-spacing:.06em;font-size:14px}
+.card .body{padding:34px 30px;text-align:center}
+.card ul{list-style:none;text-align:left;margin:0 auto 22px;max-width:360px}
+.card li{padding:6px 0 6px 28px;position:relative;font-size:16px}
+.card li::before{content:"🎄";position:absolute;left:0;font-size:15px}
+.old{color:var(--muted);text-decoration:line-through;font-size:18px}
+.price{font-family:Fraunces,serif;font-weight:800;color:var(--red);font-size:76px;line-height:1;margin:4px 0}
+.price small{font-size:26px;vertical-align:top;margin-right:4px}
+.pix{font-size:14px;color:var(--muted);margin-bottom:22px}
+.card .btn{display:block;width:100%}
+.timer{display:flex;gap:10px;justify-content:center;margin:0 0 20px}
+.timer div{background:var(--green-d);color:#fff;border-radius:10px;padding:8px 12px;min-width:62px}
+.timer b{display:block;font-size:26px;font-family:Fraunces,serif}
+.timer span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+.tlabel{font-size:14px;font-weight:600;color:var(--red-d);margin-bottom:10px}
+
+/* guarantee */
+.guar{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;max-width:820px;margin:0 auto;background:#fff;border-radius:22px;padding:34px;box-shadow:0 8px 28px rgba(60,20,10,.08)}
+.guar .gs{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffd27a,var(--gold));display:grid;place-items:center;text-align:center;color:#3a2500;font-weight:800;font-size:15px;line-height:1.1;border:4px double #b98616}
+.guar .gs b{font-size:42px;display:block;font-family:Fraunces,serif}
+.guar h3{font-size:26px;margin-bottom:8px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{background:#fff;border-radius:14px;margin-bottom:12px;padding:18px 22px;box-shadow:0 4px 14px rgba(60,20,10,.06)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+
+/* final */
+.final{background:radial-gradient(circle at 50% 0,#d12a36,var(--red-d));color:#fff;text-align:center}
+.final h2{color:#fff}
+.final p{max-width:560px;margin:0 auto 28px;font-size:18px;opacity:.95}
+
+footer{background:#1c0f0a;color:#a8978c;text-align:center;font-size:13px;padding:30px 20px}
+
+/* sticky mobile cta */
+.sticky{display:none}
+
+@media(max-width:820px){
+  section{padding:54px 0}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .ticks{justify-content:center}
+  .book{order:-1}
+  .cover{width:210px}
+  .cover .n{font-size:72px}
+  .stats{grid-template-columns:1fr 1fr;row-gap:14px}
+  .stat:nth-child(2){border:0}
+  .pain{grid-template-columns:1fr}
+  .guar{grid-template-columns:1fr;text-align:center}
+  .guar .gs{margin:0 auto}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.2);padding:10px 14px;align-items:center;justify-content:space-between;gap:12px}
+  .sticky span{font-size:13px;line-height:1.2}
+  .sticky b{color:var(--red);font-size:22px;font-family:Fraunces,serif;display:block}
+  .sticky a{background:var(--gold);color:#3a2500;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none}
+  body{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">🎅 Oferta de Natal: <b>519 receitas por apenas R$ 9,90</b> — faltam <b id="days">--</b> dias para o Natal</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">🎄 ESPECIAL DE NATAL</span>
+      <h1>Sua ceia de Natal <em>inesquecível</em> com 519 receitas passo a passo</h1>
+      <p class="lead">Da entrada à sobremesa: pratos fáceis, deliciosos e que cabem no bolso. Encante a família inteira sem passar o dia perdido na cozinha.</p>
+      <a class="btn" href="#oferta" data-cta>QUERO AS 519 RECEITAS<small>por apenas R$ 9,90 • acesso imediato</small></a>
+      <div class="ticks"><span>✔ Acesso imediato</span><span>✔ Pagamento único</span><span>✔ 7 dias de garantia</span></div>
+    </div>
+    <div class="book">
+      <div class="cover">
+        <div class="seal"><span><b>R$ 9,90</b>só hoje</span></div>
+        <div class="s">O Livro de</div>
+        <div class="n">519</div>
+        <div class="t">RECEITAS<br>DE NATAL</div>
+        <div class="ic">🎄🍗🍰</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>519</b><span>receitas completas</span></div>
+    <div class="stat"><b>10+</b><span>categorias</span></div>
+    <div class="stat"><b>R$ 9,90</b><span>pagamento único</span></div>
+    <div class="stat"><b>0 s</b><span>de espera: acesso imediato</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>O que você vai encontrar dentro</h2>
+    <p class="sub">Tudo o que você precisa para montar uma ceia farta, linda e saborosa — do tradicional ao criativo.</p>
+    <div class="cats">
+      <div class="cat"><div class="e">🍗</div><h3>Pratos principais</h3><p>Peru, chester, tender, lombo, bacalhau e muito mais para o prato principal.</p></div>
+      <div class="cat"><div class="e">🥗</div><h3>Entradas e saladas</h3><p>Opções leves e coloridas para começar a ceia com elegância.</p></div>
+      <div class="cat"><div class="e">🍚</div><h3>Acompanhamentos</h3><p>Arroz natalino, farofas, purês e assados que roubam a cena.</p></div>
+      <div class="cat"><div class="e">🍰</div><h3>Sobremesas</h3><p>Tortas, pavês, mousses e bolos para fechar a ceia com chave de ouro.</p></div>
+      <div class="cat"><div class="e">🍪</div><h3>Biscoitos e doces</h3><p>Panetones, rabanadas, cookies e docinhos para presentear.</p></div>
+      <div class="cat"><div class="e">🍹</div><h3>Bebidas e drinks</h3><p>Ponches, drinks e bebidas quentinhas para brindar.</p></div>
+      <div class="cat"><div class="e">🎁</div><h3>Lembrancinhas</h3><p>Receitas em pote e presentes comestíveis para ganhar (ou vender).</p></div>
+      <div class="cat"><div class="e">🥘</div><h3>Ceia econômica</h3><p>Receitas que rendem muito gastando pouco, sem perder o sabor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>Chega de estresse na cozinha</h2>
+    <p class="sub">Veja a diferença de ter o guia certo na mão.</p>
+    <div class="pain">
+      <div class="box no"><h3>Sem as receitas</h3><ul>
+        <li>Horas procurando ideias na internet</li>
+        <li>Medo de errar e a ceia não dar certo</li>
+        <li>Gastar demais com ingredientes</li>
+        <li>Repetir sempre o mesmo cardápio</li></ul></div>
+      <div class="box yes"><h3>Com as 519 receitas</h3><ul>
+        <li>Tudo organizado em um só lugar</li>
+        <li>Passo a passo simples e direto</li>
+        <li>Opções para todos os bolsos</li>
+        <li>Cardápio variado todo ano</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Bônus exclusivos <span style="color:var(--red)">grátis</span></h2>
+    <p class="sub">Ao garantir hoje, você leva também:</p>
+    <div class="bonus">
+      <div class="b"><span class="free">GRÁTIS</span><h3>📋 Planejador de Ceia</h3><p>Monte seu cardápio e saiba quanto de cada prato fazer por pessoa.</p></div>
+      <div class="b"><span class="free">GRÁTIS</span><h3>🛒 Lista de compras</h3><p>Organize os ingredientes e evite esquecer qualquer item na véspera.</p></div>
+      <div class="b"><span class="free">GRÁTIS</span><h3>⏱️ Cronograma do dia</h3><p>O que preparar com antecedência para a ceia sair tranquila.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <h2>Garanta sua ceia completa hoje</h2>
+    <p class="sub">Menos do que o preço de um café para ter 519 ideias de receitas.</p>
+    <div class="card">
+      <div class="head">🎁 OFERTA ESPECIAL DE NATAL</div>
+      <div class="body">
+        <div class="tlabel">A oferta de Natal termina em:</div>
+        <div class="timer">
+          <div><b id="d">00</b><span>dias</span></div>
+          <div><b id="h">00</b><span>horas</span></div>
+          <div><b id="m">00</b><span>min</span></div>
+          <div><b id="s">00</b><span>seg</span></div>
+        </div>
+        <ul>
+          <li>519 receitas de Natal completas</li>
+          <li>Bônus: Planejador de Ceia</li>
+          <li>Bônus: Lista de compras</li>
+          <li>Bônus: Cronograma do dia</li>
+          <li>Acesso imediato e vitalício</li>
+        </ul>
+        <div class="old">De R$ 29,90 por</div>
+        <div class="price"><small>R$</small>9,90</div>
+        <div class="pix">pagamento único • Pix, cartão ou boleto</div>
+        <a class="btn" href="#" data-cta id="checkout">SIM! QUERO MINHAS RECEITAS<small>🔒 compra 100% segura</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="guar">
+      <div class="gs"><span><b>7</b>DIAS DE<br>GARANTIA</span></div>
+      <div>
+        <h3>Risco zero para você</h3>
+        <p>Se por qualquer motivo você não gostar do material, é só pedir o reembolso em até 7 dias após a compra e devolvemos 100% do seu dinheiro, sem burocracia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">Ainda tem dúvidas? A gente responde.</p>
+    <div class="faq">
+      <details><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento você recebe o acesso por e-mail. Tudo é digital, sem frete e sem espera.</p></details>
+      <details><summary>Em quais dispositivos posso ler?</summary><p>Celular, tablet ou computador. Você também pode imprimir as receitas que mais gostar.</p></details>
+      <details><summary>As receitas são difíceis?</summary><p>Não. São receitas com passo a passo simples, pensadas para quem cozinha todo dia e também para quem está começando.</p></details>
+      <details><summary>O pagamento é mensal?</summary><p>Não. É um pagamento único de R$ 9,90, sem assinatura e sem taxas escondidas.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não gostar, devolvemos seu dinheiro.</p></details>
+      <details><summary>Quais formas de pagamento?</summary><p>Pix, cartão de crédito e boleto, em ambiente seguro.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Faça o melhor Natal da sua família</h2>
+    <p>Por menos de R$ 10 você leva 519 receitas, 3 bônus e a tranquilidade de ter tudo planejado.</p>
+    <a class="btn" href="#oferta" data-cta>QUERO POR R$ 9,90<small>acesso imediato</small></a>
+  </div>
+</section>
+
+<footer>
+  © 2026 • 519 Receitas de Natal • Todos os direitos reservados<br>
+  Este produto é um material digital em formato e-book. Imagens meramente ilustrativas.
+</footer>
+
+<div class="sticky"><span>519 receitas<b>R$ 9,90</b></span><a href="#oferta" data-cta>QUERO</a></div>
+
+<script>
+// >>> Cole aqui o link do seu checkout (Kiwify, Cakto, Hotmart etc.)
+const CHECKOUT_URL = "#oferta";
+
+document.querySelectorAll('[data-cta]').forEach(a=>{
+  if(a.id==='checkout' && CHECKOUT_URL!=="#oferta") a.href = CHECKOUT_URL;
+});
+if(CHECKOUT_URL!=="#oferta") document.querySelectorAll('[data-cta]').forEach(a=>a.href=CHECKOUT_URL);
+
+// Contagem regressiva real até o Natal
+function tick(){
+  const now = new Date();
+  let xmas = new Date(now.getFullYear(),11,25,0,0,0);
+  if(now > xmas) xmas = new Date(now.getFullYear()+1,11,25,0,0,0);
+  const diff = Math.max(0, xmas - now);
+  const p = n => String(n).padStart(2,'0');
+  const d = Math.floor(diff/864e5), h = Math.floor(diff%864e5/36e5),
+        m = Math.floor(diff%36e5/6e4), s = Math.floor(diff%6e4/1e3);
+  document.getElementById('days').textContent = d;
+  document.getElementById('d').textContent = p(d);
+  document.getElementById('h').textContent = p(h);
+  document.getElementById('m').textContent = p(m);
+  document.getElementById('s').textContent = p(s);
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
