@@ -1,5 +1,17 @@
 import "./style.css";
 
+export {};
+
+declare global {
+  interface Window {
+    fbq?: (command: "track" | "trackCustom" | "init", event: string, params?: Record<string, unknown>) => void;
+  }
+}
+
+const track = (event: string, params?: Record<string, unknown>): void => {
+  window.fbq?.("track", event, params);
+};
+
 // ---------- config ----------
 const CHECKOUT_URL = "https://pay.cakto.com.br/38ud4zh_1418937";
 
@@ -44,7 +56,23 @@ function byId<T extends HTMLElement>(id: string): T {
 // ---------- links de checkout ----------
 document.querySelectorAll<HTMLAnchorElement>("a[data-checkout]").forEach((a) => {
   a.href = CHECKOUT_URL;
+  a.addEventListener("click", () => track("InitiateCheckout", { value: 9.9, currency: "BRL" }));
 });
+
+// ViewContent: quando a pessoa chega na oferta
+const offerSection = document.getElementById("oferta");
+if (offerSection) {
+  const offerObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        track("ViewContent", { content_name: "519 Receitas de Natal", value: 9.9, currency: "BRL" });
+        offerObserver.disconnect();
+      }
+    },
+    { threshold: 0.3 },
+  );
+  offerObserver.observe(offerSection);
+}
 
 // ---------- ticker ----------
 const tickerHtml = TICKER.map((t) => `<span class="px-8">${t}</span>`).join("");
